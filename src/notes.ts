@@ -11,7 +11,12 @@ export async function listNotes(root: string): Promise<string[]> {
 
 export async function readNote(root: string, rel: string): Promise<string> {
   const full = resolveSafe(root, rel);
-  return fs.readFile(full, "utf8");
+  const realRoot = await fs.realpath(root);
+  const realFull = await fs.realpath(full);
+  if (realFull !== realRoot && !realFull.startsWith(realRoot + path.sep)) {
+    throw new Error("Refused: path is outside the vault");
+  }
+  return fs.readFile(realFull, "utf8");
 }
 export async function searchNotes(root: string, query: string) {
   const q = query.toLowerCase();
