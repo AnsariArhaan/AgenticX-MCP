@@ -21,7 +21,7 @@ Needs Node.js 22 or newer.
 
 ```
 git clone https://github.com/AnsariArhaan/AgenticX-MCP.git
-cd vault-search-mcp
+cd AgenticX-MCP
 npm install
 ```
 
